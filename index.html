@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="Zerash Price Intelligence — understand your market, review smarter prices, stay in control.">
+  <title>Zerash Price Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Zerash Price Intelligence home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>ZERASH</strong><small>PRICE INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-switch"><span class="workspace-avatar">N</span><span><b>Northstar Goods</b><small>Workspace</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-page="products"><span class="nav-icon">▦</span>Product Intelligence</button>
+        <button class="nav-item" data-page="competitors"><span class="nav-icon">⌁</span>Competitor Intelligence</button>
+        <button class="nav-item" data-page="pricing"><span class="nav-icon">✧</span>Pricing Engine</button>
+        <button class="nav-item" data-page="approvals"><span class="nav-icon">◉</span>Price Control Centre<span class="nav-count" id="nav-pending">3</span></button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">♧</span>Alerts Centre<span class="nav-dot"></span></button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span>Price History</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span>Reports</button>
+      </nav>
+      <div class="nav-label secondary-label">CONFIGURATION</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="integrations"><span class="nav-icon">⛓</span>Store Integrations</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-top"><span class="plan-spark">✦</span><b>Intelligence plan</b></div><p>Connect your store to unlock product insights.</p><button data-page="integrations">Explore integrations <span>↗</span></button></div>
+        <div class="user-profile"><div class="user-avatar">BO</div><span><b>Store Owner</b><small>owner@northstar.store</small></span><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="page-crumb">Overview</b></div>
+        <div class="top-actions">
+          <div class="demo-pill"><span></span> DEMO DATA</div>
+          <button class="icon-button" id="notification-button" aria-label="Notifications">♧<em></em></button>
+          <div class="top-divider"></div>
+          <button class="help-button">? <span>Help centre</span></button>
+        </div>
+      </header>
+
+      <section class="page-content" id="page-overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> MONDAY, 10 DECEMBER 2026</div><h1>Pricing overview<span class="title-period">.</span></h1><p class="page-subtitle">A clearer view of your market. Better decisions for every product.</p></div>
+          <div class="welcome-actions"><button class="btn btn-quiet" id="export-button">↓ <span>Export report</span></button><button class="btn btn-primary" data-page="approvals">Review price changes <span class="btn-count">3</span><span>↗</span></button></div>
+        </div>
+        <div class="insight-strip"><span class="insight-icon">✦</span><span><b>Market pulse</b> Competitor prices are trending 2.4% lower across your tracked catalogue.</span><span class="insight-link" data-page="competitors">Explore insights ↗</span></div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-head"><span>Products monitored</span><span class="metric-icon blue">▦</span></div><div class="metric-value">248</div><div class="metric-foot"><span class="trend positive">↗ 12.6%</span><span>vs. last month</span></div><div class="metric-spark spark-blue"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 27 C12 26 15 15 27 19 S43 25 54 14 S70 18 80 10 S99 14 120 2"/></svg></div></article>
+          <article class="metric-card"><div class="metric-head"><span>Potential margin uplift</span><span class="metric-icon violet">⌁</span></div><div class="metric-value">+8.4<span class="metric-unit">%</span></div><div class="metric-foot"><span class="trend positive">↗ 1.8%</span><span>opportunity estimate</span></div><div class="metric-spark spark-violet"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 29 C15 26 15 20 29 24 S42 8 54 15 S72 21 81 10 S102 12 120 2"/></svg></div></article>
+          <article class="metric-card"><div class="metric-head"><span>Pending approvals</span><span class="metric-icon amber">◉</span></div><div class="metric-value" id="metric-pending">03</div><div class="metric-foot"><span class="trend attention">Needs review</span><span>Owner action required</span></div><div class="metric-spark spark-amber"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 27 C15 25 15 16 28 20 S44 13 54 18 S74 7 83 14 S105 6 120 3"/></svg></div></article>
+          <article class="metric-card"><div class="metric-head"><span>Competitor price changes</span><span class="metric-icon green">↗</span></div><div class="metric-value">16</div><div class="metric-foot"><span class="trend positive">8 new today</span><span>across 12 competitors</span></div><div class="metric-spark spark-green"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 28 C10 26 15 28 24 19 S40 22 51 12 S65 19 77 9 S100 12 120 2"/></svg></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel performance-panel">
+            <div class="panel-heading"><div><h2>Pricing performance</h2><p>Revenue and average selling price · illustrative data</p></div><button class="select-button" id="period-select">Last 30 days⌄</button></div>
+            <div class="chart-legend"><span><i class="legend-dot revenue"></i> Revenue</span><span><i class="legend-dot price"></i> Average selling price</span><span class="chart-total">$48,290 <small>Revenue</small></span></div>
+            <div class="chart-wrap"><div class="y-axis"><span>$50k</span><span>$35k</span><span>$20k</span><span>$5k</span></div><svg class="performance-chart" viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Illustrative revenue and average selling price chart"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#637bff" stop-opacity=".27"/><stop offset="1" stop-color="#637bff" stop-opacity="0"/></linearGradient></defs><g class="grid-lines"><path d="M0 15H700 M0 75H700 M0 135H700 M0 195H700"/></g><path class="area-path" d="M0 165 C30 152 45 158 70 135 S115 150 140 117 S180 125 210 104 S250 120 280 88 S325 100 350 76 S390 92 420 63 S465 78 490 50 S530 71 560 42 S605 52 630 28 S670 38 700 17 L700 200 L0 200Z"/><path class="line-revenue" d="M0 165 C30 152 45 158 70 135 S115 150 140 117 S180 125 210 104 S250 120 280 88 S325 100 350 76 S390 92 420 63 S465 78 490 50 S530 71 560 42 S605 52 630 28 S670 38 700 17"/><path class="line-price" d="M0 185 C45 177 55 180 95 168 S155 172 195 157 S260 164 300 146 S360 155 400 139 S465 148 500 128 S560 137 600 119 S655 128 700 108"/></svg></div><div class="x-axis"><span>Nov 11</span><span>Nov 16</span><span>Nov 21</span><span>Nov 26</span><span>Dec 01</span><span>Dec 06</span><span>Dec 10</span></div>
+          </article>
+          <article class="panel signals-panel"><div class="panel-heading"><div><h2>Market signals</h2><p>Signals influencing your catalogue</p></div><span class="live-indicator"><i></i> Updated 8m ago</span></div>
+            <div class="signal-row"><span class="signal-symbol signal-up">↗</span><div class="signal-copy"><b>Competitor prices easing</b><small>7 tracked products · 2.4% avg. decrease</small></div><span class="signal-tag tag-blue">Pricing</span></div>
+            <div class="signal-row"><span class="signal-symbol signal-down">↘</span><div class="signal-copy"><b>Supplier cost increase</b><small>3 products · cost +4.1%</small></div><span class="signal-tag tag-amber">Cost</span></div>
+            <div class="signal-row"><span class="signal-symbol signal-neutral">✦</span><div class="signal-copy"><b>Demand gaining momentum</b><small>Wireless audio · +11.8% interest</small></div><span class="signal-tag tag-violet">Demand</span></div>
+            <button class="text-action" data-page="competitors">View all market signals <span>→</span></button>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel approvals-panel"><div class="panel-heading"><div><h2>Price changes awaiting you</h2><p>Nothing changes in your store until you approve it.</p></div><button class="text-action" data-page="approvals">View queue →</button></div><div id="approval-preview" class="approval-preview"></div></article>
+          <article class="panel integration-panel"><div class="panel-heading"><div><h2>Store connections</h2><p>Your commerce channels</p></div><button class="text-action" data-page="integrations">Manage →</button></div>
+            <div class="store-row"><span class="store-logo shopify">S</span><div><b>Shopify</b><small>Not connected</small></div><span class="status-chip muted">Connect</span></div>
+            <div class="store-row"><span class="store-logo woo">W</span><div><b>WooCommerce</b><small>Not connected</small></div><span class="status-chip muted">Connect</span></div>
+            <div class="secure-note"><span>⌑</span> Your store credentials are never displayed in the dashboard.</div>
+          </article>
+        </div>
+        <footer class="page-footer"><span>© 2026 Zerash Price Intelligence</span><span><i></i> Demo environment · No live store changes</span><a href="README.md">Documentation</a></footer>
+      </section>
+      <section class="page-content secondary-page" id="page-secondary" hidden>
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> ZERASH INTELLIGENCE</div><h1 id="secondary-title">Product Intelligence<span class="title-period">.</span></h1><p class="page-subtitle" id="secondary-subtitle">Understand the products shaping your pricing decisions.</p></div><div class="welcome-actions"><span class="demo-pill"><span></span> DEMO DATA</span></div></div>
+        <div id="secondary-content"></div>
+        <footer class="page-footer"><span>© 2026 Zerash Price Intelligence</span><span><i></i> Demo environment · Manual approval required</span><a href="README.md">Documentation</a></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal" hidden><div class="modal-card"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="modal-symbol">⌑</div><h2 id="modal-title">Connect your store</h2><p id="modal-copy">Store connection setup will be available when the secure OAuth/API integration is enabled.</p><button class="btn btn-primary modal-ok" id="modal-ok">Got it</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
