@@ -1,0 +1,14 @@
+name = "zerash-price-intelligence-api"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zerash-price-intelligence"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+ENVIRONMENT = "production"
+FIREBASE_PROJECT_ID = "REPLACE_WITH_FIREBASE_PROJECT_ID"
+ALLOWED_ORIGINS = "https://cidic-world.github.io"
