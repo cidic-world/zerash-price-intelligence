@@ -1,0 +1,95 @@
+name: Deploy Zerash Price Intelligence API
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - ".github/workflows/deploy-worker.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: price-intelligence-worker-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: cloudflare-production
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate deployment configuration
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          STORE_ENCRYPTION_KEY: ${{ secrets.STORE_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID D1_DATABASE_ID FIREBASE_PROJECT_ID STORE_ENCRYPTION_KEY; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing required Actions environment secret: $name"
+              exit 1
+            fi
+          done
+          python - <<'PY'
+          import os, base64
+          key = base64.b64decode(os.environ["STORE_ENCRYPTION_KEY"], validate=True)
+          if len(key) != 32:
+              raise SystemExit("STORE_ENCRYPTION_KEY must be base64 for exactly 32 random bytes")
+          for name in ("CLOUDFLARE_ACCOUNT_ID", "D1_DATABASE_ID", "FIREBASE_PROJECT_ID"):
+              if '"' in os.environ[name] or "\n" in os.environ[name]:
+                  raise SystemExit(f"{name} contains invalid characters")
+          PY
+
+      - name: Install Wrangler
+        run: npm install --global wrangler@4
+
+      - name: Create deployment-only Wrangler config
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          config = Path("wrangler.toml").read_text()
+          config = config.replace('name = "zerash-price-intelligence-api"',
+                                  'name = "zerash-price-intelligence-api"\\naccount_id = "' + os.environ["CLOUDFLARE_ACCOUNT_ID"] + '"')
+          config = config.replace("REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID", os.environ["D1_DATABASE_ID"])
+          config = config.replace("REPLACE_WITH_FIREBASE_PROJECT_ID", os.environ["FIREBASE_PROJECT_ID"])
+          Path("wrangler.deploy.toml").write_text(config)
+          PY
+
+      - name: Store encryption key as a Worker secret
+        env:
+          STORE_ENCRYPTION_KEY: ${{ secrets.STORE_ENCRYPTION_KEY }}
+        run: printf '%s' "$STORE_ENCRYPTION_KEY" | wrangler secret put STORE_ENCRYPTION_KEY --config wrangler.deploy.toml
+
+      - name: Apply D1 migrations
+        run: wrangler d1 migrations apply zerash-price-intelligence --remote --config wrangler.deploy.toml
+
+      - name: Deploy Worker
+        run: wrangler deploy --config wrangler.deploy.toml
+
+      - name: Confirm deployment endpoint
+        run: |
+          echo "Worker deployment command completed."
+          echo "Verify the health endpoint at:"
+          echo "https://zerash-price-intelligence-api.<your-workers-subdomain>.workers.dev/api/health"
+          echo "Expected response includes storeWritesEnabled:false."
