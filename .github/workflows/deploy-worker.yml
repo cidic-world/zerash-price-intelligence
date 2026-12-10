@@ -70,7 +70,7 @@ jobs:
           from pathlib import Path
           config = Path("wrangler.toml").read_text()
           config = config.replace('name = "zerash-price-intelligence-api"',
-                                  'name = "zerash-price-intelligence-api"\\naccount_id = "' + os.environ["CLOUDFLARE_ACCOUNT_ID"] + '"')
+                                  'name = "zerash-price-intelligence-api"\naccount_id = "' + os.environ["CLOUDFLARE_ACCOUNT_ID"] + '"')
           config = config.replace("REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID", os.environ["D1_DATABASE_ID"])
           config = config.replace("REPLACE_WITH_FIREBASE_PROJECT_ID", os.environ["FIREBASE_PROJECT_ID"])
           Path("wrangler.deploy.toml").write_text(config)
