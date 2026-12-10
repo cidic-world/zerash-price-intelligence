@@ -4,6 +4,8 @@ Ecommerce pricing intelligence for Shopify and WooCommerce, with competitor moni
 
 ## Live website
 
+The production website is published by the GitHub Pages Actions workflow.
+
 The dashboard is a demo until Firebase and the API are configured. It uses illustrative sample data and does not change any live store price.
 
 ## Current milestones
